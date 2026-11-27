@@ -4,6 +4,8 @@ App web para organizar **vendas, cobranças e gastos** de quem vende impressão 
 Funciona no computador e no celular (dá para **instalar como app** na tela inicial) e
 pode ser publicado de graça na internet para acessar de qualquer lugar.
 
+📖 **[Guia de uso](docs/guia/README.md)**: passo a passo com as telas, para tirar proveito de tudo o que o app faz.
+
 ---
 
 ## ✨ O que já faz
@@ -17,6 +19,7 @@ pode ser publicado de graça na internet para acessar de qualquer lugar.
 | **Gastos** | Categorias, compras **parceladas** (ex.: impressora em 10×), contas a pagar |
 | **Dashboard** | Lucro do mês/ano em regime de caixa (pagamentos recebidos − gastos pagos), recebido × gastos (12 meses), previsão de recebimentos, gastos por categoria, produtos mais vendidos, canais de venda |
 | **Cadastros** | Clientes (histórico, quanto devem) e catálogo de produtos (preço, custo, margem, gramas, tempo de impressão) |
+| **Calculadora de custo** | Custo por peça (filamento multicor, energia, desgaste da impressora, falhas, mão de obra e extras), preço sugerido pela margem já com taxas de marketplace/cartão, lucro com o seu preço e salvar no catálogo |
 | **Outros** | Login com senha, tema claro/escuro, backup em JSON, PWA (instalável) |
 
 ---
@@ -160,7 +163,6 @@ scripts/                   migrate, demo, vapid, reset de senha
 
 - **Vitrine pública** com fotos dos produtos e botão “pedir pelo WhatsApp”
 - **Orçamento em PDF/link** para o cliente aprovar (vira venda com um clique)
-- **Calculadora de preço**: filamento (R$/kg × gramas), energia, hora de máquina, falhas e margem
 - **Gerador de posts/legendas** para Instagram a partir do catálogo
 - **Estoque de filamento** por cor/material com alerta de reposição
 - **Fila de produção** (kanban dos pedidos)
