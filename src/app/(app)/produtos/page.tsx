@@ -1,7 +1,8 @@
-import { Clock, Package, Search, Weight } from "lucide-react";
+import { Calculator, Clock, Package, Search, Weight } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ProductFormButton } from "@/components/products/product-form";
+import { buttonClass } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/field";
 import { EmptyState, PageHeader, Segmented } from "@/components/ui/page";
@@ -34,7 +35,14 @@ export default async function ProductsPage({
       <PageHeader
         title="Produtos"
         description="Seu catálogo: preços, custos e margens. Base para orçamentos e divulgação."
-        actions={<ProductFormButton categories={categories} autoOpen={sp.novo === "1"} />}
+        actions={
+          <>
+            <Link href="/calculadora" className={buttonClass({ variant: "secondary" })}>
+              <Calculator /> Calculadora
+            </Link>
+            <ProductFormButton categories={categories} autoOpen={sp.novo === "1"} />
+          </>
+        }
       />
 
       <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">

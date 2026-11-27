@@ -125,6 +125,11 @@ export async function listProducts({ q, showInactive }: { q?: string; showInacti
 
 export type ProductRow = Awaited<ReturnType<typeof listProducts>>[number];
 
+export async function getProduct(id: number) {
+  const [row] = await db.select().from(products).where(eq(products.id, id)).limit(1);
+  return row ?? null;
+}
+
 export async function listProductCategories(): Promise<string[]> {
   const rows = await db
     .selectDistinct({ category: products.category })

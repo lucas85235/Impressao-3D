@@ -1,5 +1,32 @@
 // Padrões das configurações (sem imports de servidor: usado também no cliente).
 
+/** Valores que a calculadora de custo usa sempre que abre (editáveis e salvos pelo usuário). */
+export type CalculatorDefaults = {
+  filamentPricePerKgCents: number;
+  energyCentsPerKwh: number;
+  printerWatts: number;
+  printerPriceCents: number;
+  printerLifetimeHours: number;
+  failurePercent: number;
+  laborCentsPerHour: number;
+  feesPercent: number;
+  fixedFeeCents: number;
+  marginPercent: number;
+};
+
+export const DEFAULT_CALCULATOR: CalculatorDefaults = {
+  filamentPricePerKgCents: 12_000, // R$ 120/kg
+  energyCentsPerKwh: 95, // R$ 0,95/kWh
+  printerWatts: 150,
+  printerPriceCents: 400_000, // R$ 4.000
+  printerLifetimeHours: 5_000,
+  failurePercent: 10,
+  laborCentsPerHour: 2_500, // R$ 25/h
+  feesPercent: 0,
+  fixedFeeCents: 0,
+  marginPercent: 50,
+};
+
 export type AppSettings = {
   businessName: string;
   pixKey: string;
@@ -9,6 +36,7 @@ export type AppSettings = {
   templateOverdue: string;
   /** Última data (YYYY-MM-DD) em que o resumo diário foi enviado. */
   lastDigestDate: string | null;
+  calculator: CalculatorDefaults;
 };
 
 export const DEFAULT_TEMPLATE_REMINDER = [
@@ -32,6 +60,7 @@ export const DEFAULT_SETTINGS: AppSettings = {
   templateReminder: DEFAULT_TEMPLATE_REMINDER,
   templateOverdue: DEFAULT_TEMPLATE_OVERDUE,
   lastDigestDate: null,
+  calculator: DEFAULT_CALCULATOR,
 };
 
 export const TEMPLATE_PLACEHOLDERS = [

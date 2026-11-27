@@ -7,7 +7,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Checkbox, Field, FormError, Input, Select, Textarea } from "@/components/ui/field";
-import { IntegerInput } from "@/components/ui/integer-input";
+import { IntegerInput } from "@/components/ui/number-input";
 import { MoneyInput } from "@/components/ui/money-input";
 import {
   FREQUENCIES,
@@ -56,10 +56,12 @@ export type SaleFormInitial = {
   paidCents: number;
 };
 
+// Chaves das linhas criadas depois que a tela abriu. As linhas iniciais usam chaves fixas ("i0", "p0"…):
+// os ids dos campos saem delas e precisam ser iguais no servidor e no navegador (senão dá erro de hidratação).
 let seq = 0;
 const uid = () => `k${++seq}`;
-const emptyItem = (): ItemState => ({
-  key: uid(),
+const emptyItem = (key = uid()): ItemState => ({
+  key,
   productId: null,
   description: "",
   quantity: 1,
@@ -108,7 +110,7 @@ export function SaleForm({
 
   // Itens
   const [items, setItems] = useState<ItemState[]>(() =>
-    initial?.items.length ? initial.items.map((i) => ({ ...i, key: uid() })) : [emptyItem()],
+    initial?.items.length ? initial.items.map((i, index) => ({ ...i, key: `i${index}` })) : [emptyItem("i0")],
   );
   const [discount, setDiscount] = useState(initial?.discountCents ?? 0);
   const [shipping, setShipping] = useState(initial?.shippingCents ?? 0);
@@ -125,7 +127,7 @@ export function SaleForm({
   const [downCents, setDownCents] = useState(0);
   const [downReceived, setDownReceived] = useState(true);
   const [rows, setRows] = useState<RowState[]>(() =>
-    initial && initial.installments.length > 1 ? initial.installments.map((r) => ({ ...r, key: uid() })) : [],
+    initial && initial.installments.length > 1 ? initial.installments.map((r, index) => ({ ...r, key: `p${index}` })) : [],
   );
 
   const subtotal = items.reduce((s, i) => s + i.quantity * i.unitPriceCents, 0);

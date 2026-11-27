@@ -1,6 +1,7 @@
 "use client";
 
 import { PackagePlus, Pencil, Trash } from "lucide-react";
+import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { toast } from "sonner";
@@ -117,7 +118,17 @@ export function ProductFormButton({
           <Field
             label="Custo estimado"
             htmlFor="p-cost"
-            hint={margin === null ? "Material + energia + extras, por unidade." : `Margem: ${formatPercent(margin)}`}
+            hint={
+              <>
+                {margin === null ? "Material + energia + extras, por unidade." : `Margem: ${formatPercent(margin)}.`}{" "}
+                <Link
+                  href={product ? `/calculadora?produto=${product.id}` : "/calculadora"}
+                  className="font-medium text-accent-ink hover:underline"
+                >
+                  Calcular custo
+                </Link>
+              </>
+            }
           >
             <MoneyInput id="p-cost" value={cost} onValueChange={setCost} />
           </Field>

@@ -11,13 +11,21 @@ export const getSettings = cache(async (): Promise<AppSettings> => {
   for (const row of rows) {
     if (!(row.key in DEFAULT_SETTINGS)) continue;
     try {
-      (out as Record<string, unknown>)[row.key] = JSON.parse(row.value);
+      const parsed: unknown = JSON.parse(row.value);
+      const fallback = (DEFAULT_SETTINGS as Record<string, unknown>)[row.key];
+      // Objetos (ex.: calculator) são mesclados com o padrão: campos novos ganham o valor padrão.
+      (out as Record<string, unknown>)[row.key] =
+        isPlainObject(fallback) && isPlainObject(parsed) ? { ...fallback, ...parsed } : parsed;
     } catch {
       // valor corrompido: mantém o padrão
     }
   }
   return out;
 });
+
+function isPlainObject(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
 
 export async function saveSettings(partial: Partial<AppSettings>) {
   for (const [key, value] of Object.entries(partial)) {

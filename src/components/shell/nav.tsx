@@ -2,6 +2,7 @@
 
 import {
   BellRing,
+  Calculator,
   LayoutDashboard,
   LogOut,
   Menu,
@@ -35,6 +36,7 @@ const NAV: NavItem[] = [
   { href: "/clientes", label: "Clientes", icon: Users },
   { href: "/gastos", label: "Gastos", icon: Wallet },
   { href: "/produtos", label: "Produtos", icon: Package },
+  { href: "/calculadora", label: "Calculadora", icon: Calculator },
   { href: "/configuracoes", label: "Configurações", icon: Settings },
 ];
 

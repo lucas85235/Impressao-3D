@@ -11,7 +11,7 @@ import { requireUser } from "@/server/auth";
 import { isPushConfigured, sendPushToAll } from "@/server/push";
 import { buildDailyDigest } from "@/server/reminders";
 import { saveSettings } from "@/server/settings";
-import { firstIssue, parseId } from "@/server/validation";
+import { cents, firstIssue, parseId } from "@/server/validation";
 
 const businessSchema = z.object({
   businessName: z.string().trim().min(1, "Informe o nome do negócio.").max(80),
@@ -38,6 +38,33 @@ export async function saveTemplatesAction(input: z.input<typeof templatesSchema>
   const parsed = templatesSchema.safeParse(input);
   if (!parsed.success) return fail(firstIssue(parsed.error));
   await saveSettings(parsed.data);
+  revalidatePath("/", "layout");
+  return ok();
+}
+
+// ─── Calculadora de custo ──────────────────────────────────────────────────
+
+const percent = (max: number, label: string) =>
+  z.number().min(0, `${label}: valor inválido.`).max(max, `${label}: máximo ${max}%.`);
+
+const calculatorSchema = z.object({
+  filamentPricePerKgCents: cents,
+  energyCentsPerKwh: z.number().int().min(0).max(10_000, "Tarifa de energia muito alta."),
+  printerWatts: z.number().int().min(0).max(5_000, "Potência máxima: 5.000 W."),
+  printerPriceCents: cents,
+  printerLifetimeHours: z.number().int().min(1, "Vida útil mínima: 1 hora.").max(1_000_000),
+  failurePercent: percent(90, "Falhas"),
+  laborCentsPerHour: cents,
+  feesPercent: percent(90, "Taxas"),
+  fixedFeeCents: cents,
+  marginPercent: percent(95, "Margem"),
+});
+
+export async function saveCalculatorDefaultsAction(input: z.input<typeof calculatorSchema>): Promise<ActionResult> {
+  await requireUser();
+  const parsed = calculatorSchema.safeParse(input);
+  if (!parsed.success) return fail(firstIssue(parsed.error));
+  await saveSettings({ calculator: parsed.data });
   revalidatePath("/", "layout");
   return ok();
 }

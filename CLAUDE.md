@@ -1,7 +1,8 @@
 # Gestão 3D — guia para agentes
 
 App web (PWA) de vendas, cobranças e gastos para um vendedor de impressão 3D. UI e textos em **pt-BR**.
-Visão geral, deploy e roadmap: `README.md`.
+Visão geral, deploy e roadmap: `README.md`. Guia do usuário com capturas: `docs/guia/README.md`
+(mudou uma tela ou um fluxo? atualize o guia; capturas só com o banco demo, o repositório é público).
 
 ## Stack
 Next.js 16 (App Router) · React 19 · TypeScript 6 · Tailwind 4 · Drizzle ORM + libSQL (arquivo local / Turso) · Zod 4 · Recharts 3 · radix-ui · sonner · web-push · Vitest.
@@ -20,6 +21,9 @@ Pontos já usados aqui: `src/proxy.ts` (não `middleware`), `params`/`searchPara
 - **Datas de negócio = string `YYYY-MM-DD`**; aritmética só via `src/lib/dates.ts`. "Hoje" = `todayISO()` (fuso `APP_TIMEZONE`).
 - Regras puras em `src/lib/domain/` com testes (`*.test.ts`). Abatimento de pagamentos: `allocation.ts`
   (pagamento direcionado → parcela escolhida; resto → parcela mais antiga; excesso → crédito).
+  Calculadora de custo: `print-cost.ts` (padrões do usuário na configuração `calculator`).
+- Campos numéricos no cliente: `MoneyInput` (centavos) e `NumberInput`/`IntegerInput` (podem ficar vazios enquanto se digita).
+  Ids de campos em listas dinâmicas não podem vir de contador global (erro de hidratação): use `useId` ou chaves iniciais fixas.
 - Vendas `orcamento` e `cancelado` não contam em faturamento/cobranças (`INACTIVE_SALE_STATUSES`).
 - Dashboard em **regime de caixa**: recebido = todos os pagamentos do período (inclusive de venda cancelada); gastos = só `paid = true`.
 - Argumentos de Server Action chegam do cliente sem garantia de tipo: valide ids com `parseId` e o resto com Zod.

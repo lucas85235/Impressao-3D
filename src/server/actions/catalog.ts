@@ -8,7 +8,7 @@ import { db } from "@/db";
 import { customers, products, saleItems, sales } from "@/db/schema";
 import { fail, ok, type ActionResult } from "@/lib/utils";
 import { requireUser } from "@/server/auth";
-import { cents, firstIssue, optionalText, parseId } from "@/server/validation";
+import { cents, firstIssue, id, optionalText, parseId } from "@/server/validation";
 
 // ─── Clientes ──────────────────────────────────────────────────────────────
 
@@ -90,6 +90,41 @@ export async function saveProductAction(productId: number | null, input: Product
   }
   revalidatePath("/", "layout");
   return ok({ id: savedId });
+}
+
+const calculationSchema = z.object({
+  /** null = cria um produto novo com `name`. */
+  productId: id.nullable(),
+  name: z.string().trim().max(120),
+  priceCents: cents,
+  costCents: cents,
+  filamentGrams: z.number().int().min(0).max(1_000_000).nullable(),
+  printMinutes: z.number().int().min(0).max(1_000_000).nullable(),
+});
+
+/** Grava o resultado da calculadora num produto (preço, custo, gramas e tempo por peça). */
+export async function saveCalculationToProductAction(
+  input: z.input<typeof calculationSchema>,
+): Promise<ActionResult<{ id: number; name: string }>> {
+  await requireUser();
+  const parsed = calculationSchema.safeParse(input);
+  if (!parsed.success) return fail(firstIssue(parsed.error));
+  const { productId, name, ...values } = parsed.data;
+
+  let saved: { id: number; name: string } | undefined;
+  if (productId) {
+    [saved] = await db
+      .update(products)
+      .set(values)
+      .where(eq(products.id, productId))
+      .returning({ id: products.id, name: products.name });
+    if (!saved) return fail("Produto não encontrado.");
+  } else {
+    if (!name) return fail("Informe o nome do produto.");
+    [saved] = await db.insert(products).values({ name, ...values }).returning({ id: products.id, name: products.name });
+  }
+  revalidatePath("/", "layout");
+  return ok(saved);
 }
 
 export async function setProductActiveAction(productId: number, active: boolean): Promise<ActionResult> {
