@@ -47,16 +47,23 @@ controlar gastos e saber se o mês deu lucro.
    - [Como chegar no preço de venda](#como-chegar-no-preço-de-venda)
    - [Como ajustar a impressora e salvar seus padrões](#como-ajustar-a-impressora-e-salvar-seus-padrões)
    - [Como salvar o resultado no catálogo](#como-salvar-o-resultado-no-catálogo)
-10. [Configurações](#configurações)
+10. [Campanhas no Instagram](#campanhas-no-instagram)
+    - [Antes da primeira campanha](#antes-da-primeira-campanha)
+    - [Como criar uma campanha](#como-criar-uma-campanha)
+    - [Como turbinar no Instagram](#como-turbinar-no-instagram)
+    - [Como marcar as vendas que vieram do anúncio](#como-marcar-as-vendas-que-vieram-do-anúncio)
+    - [Como saber se o anúncio valeu a pena](#como-saber-se-o-anúncio-valeu-a-pena)
+    - [Datas comemorativas e dicas](#datas-comemorativas-e-dicas)
+11. [Configurações](#configurações)
    - [Nome do negócio, chave Pix e antecedência dos lembretes](#nome-do-negócio-chave-pix-e-antecedência-dos-lembretes)
    - [Como personalizar as mensagens de cobrança](#como-personalizar-as-mensagens-de-cobrança)
    - [Como ativar as notificações no celular](#como-ativar-as-notificações-no-celular)
    - [Tema claro ou escuro](#tema-claro-ou-escuro)
    - [Como trocar a senha e os dados de acesso](#como-trocar-a-senha-e-os-dados-de-acesso)
    - [Como fazer backup](#como-fazer-backup)
-11. [Lembrete diário automático](#lembrete-diário-automático)
-12. [Boas práticas: roteiro semanal](#boas-práticas-roteiro-semanal)
-13. [Dúvidas rápidas](#dúvidas-rápidas)
+12. [Lembrete diário automático](#lembrete-diário-automático)
+13. [Boas práticas: roteiro semanal](#boas-práticas-roteiro-semanal)
+14. [Dúvidas rápidas](#dúvidas-rápidas)
 
 ---
 
@@ -107,7 +114,7 @@ Depois de instalar, [ative as notificações](#como-ativar-as-notificações-no-
 
 ### Como andar pelo app
 
-- **No computador**: o menu fica à esquerda, com o botão **Nova venda** no topo, as telas (Início, Vendas, Cobranças, Clientes, Gastos, Produtos, Calculadora, Configurações) e, embaixo, o tema e o **Sair**.
+- **No computador**: o menu fica à esquerda, com o botão **Nova venda** no topo, as telas (Início, Vendas, Cobranças, Clientes, Gastos, Produtos, Calculadora, Campanhas, Configurações) e, embaixo, o tema e o **Sair**.
 - **No celular**: a barra de baixo tem **Início**, **Vendas**, o botão **+**, **Cobranças** e **Menu**.
   - O **+** abre os atalhos **Nova venda**, **Novo gasto**, **Novo cliente** e **Novo produto**.
   - O **Menu** mostra as outras telas, o tema e **Sair da conta**.
@@ -207,6 +214,7 @@ ou **Nova venda** na ficha do cliente (já vem com ele escolhido).
 2. **Título do pedido** (opcional): se ficar vazio, o app usa o nome dos itens (ex.: "3x Chaveiro personalizado + 1 item").
 3. **Data da venda** (hoje, se não mudar) e **Situação** (veja [a situação do pedido](#como-acompanhar-a-situação-do-pedido)).
 4. **Canal da venda**: digite ou escolha uma sugestão (Instagram, WhatsApp, Indicação, Feira/Evento, Shopee…). É o que alimenta o ranking de canais.
+   Veio de um anúncio? Escolha a campanha em **Veio de uma campanha?** (o campo aparece quando existe alguma [campanha](#campanhas-no-instagram)).
 5. **Entrega prevista** (opcional).
 6. Preencha os **Itens** e o **Pagamento** (próximas seções).
 7. Confira o **Resumo** (à direita no computador, no fim da página no celular) e toque em **Registrar venda**. O app abre a página da venda.
@@ -600,6 +608,84 @@ Da próxima vez, a calculadora já abre com esses valores.
 
 ---
 
+## Campanhas no Instagram
+
+Divulgue suas peças para quem mora perto com o **Turbinar publicação** do Instagram.
+O app monta a campanha (objetivo, região, público, orçamento e legenda) e mostra o passo a passo exato.
+Depois, ele conta quantas vendas, clientes novos e quanto de retorno o anúncio trouxe.
+
+> O pagamento e a ativação do anúncio acontecem no app do Instagram. O Gestão 3D prepara tudo e acompanha os resultados.
+
+![Campanhas: totais, uma campanha encerrada, próximas datas e dicas](img/campanhas.png)
+
+### Antes da primeira campanha
+
+- Em **Configurações → Negócio**, preencha **Cidade onde você vende**, **WhatsApp do negócio** e **Instagram** (veja [as configurações](#nome-do-negócio-chave-pix-e-antecedência-dos-lembretes)). Eles entram no público e nas legendas.
+- Para turbinar, o Instagram precisa ser uma **conta profissional**, que é gratuita.
+
+### Como criar uma campanha
+
+1. **Campanhas → Nova campanha**. Também dá para tocar em **Criar** ao lado de uma data comemorativa: a campanha já vem com nome e datas.
+2. **O que divulgar**: escolha o produto do catálogo. O nome da campanha é preenchido sozinho.
+3. **Objetivo**:
+   - **Mais mensagens**: as pessoas chamam no Direct ou no WhatsApp. É o melhor para vender na região;
+   - **Mais visitas ao perfil**: para ganhar seguidores;
+   - **Mais visitas ao site**: leva para um link que você escolhe.
+4. **Público na sua região**: cidade, raio (ex.: 15 km ao redor), idade e interesses. Os interesses são sugeridos pela categoria do produto. Toque para ligar ou desligar, ou adicione outros.
+5. **Orçamento e duração**: valor por dia, quantos dias e quando começa. Comece com R$ 10 por dia por 5 a 7 dias.
+6. **Texto da publicação**: escolha **Oferta**, **Presente** ou **Agenda aberta** e ajuste do seu jeito. O texto já traz o produto, o preço, a cidade, seu WhatsApp ou @ e hashtags da cidade.
+7. Confira o **Resumo**, com o investimento previsto e **quantas peças pagam o anúncio** (pelo lucro do catálogo). Toque em **Criar campanha**.
+
+![Nova campanha: produto, objetivo e o resumo com o investimento](img/campanha-nova.png)
+
+![Orçamento, duração e as sugestões de texto](img/campanha-texto.png)
+
+### Como turbinar no Instagram
+
+A página da campanha mostra o **passo a passo no Instagram** com os valores dela:
+
+1. Publique a foto ou o vídeo da peça com a legenda (**Copiar legenda**).
+2. Toque em **Turbinar publicação**.
+3. Escolha o **objetivo** da campanha.
+4. Em **Público**, escolha **Criar seu próprio**: cidade + raio, idade e interesses (**Copiar interesses**).
+5. Informe o **orçamento** e a **duração**.
+6. Revise e **pague no próprio Instagram** (Pix ou cartão).
+
+No fim, há uma **resposta pronta** para quem chamar (**Copiar resposta**). Os nomes das opções podem variar um pouco conforme a versão do app do Instagram.
+
+![Página da campanha: passo a passo e o retorno](img/campanha-detalhe.png)
+
+### Como marcar as vendas que vieram do anúncio
+
+- Na campanha, toque em **Registrar venda**: a nova venda já vem com a campanha marcada, o canal Instagram e o produto.
+- Ou, em qualquer venda, escolha a campanha em **Veio de uma campanha?**.
+
+<p align="center"><img src="img/venda-campanha.png" width="420" alt="Campo Veio de uma campanha? na nova venda"></p>
+
+### Como saber se o anúncio valeu a pena
+
+O quadro **Retorno da campanha** mostra:
+
+- **Retorno**: lucro das vendas marcadas (preço − custo dos itens) menos o valor do anúncio;
+- **Vendas** e **Clientes novos** (quem fez a primeira compra por causa da campanha);
+- **Vendas por R$ 1 investido** e **Custo por cliente novo**.
+
+Em **Números do Instagram**, copie da tela de resultados do anúncio **Quanto o Instagram cobrou**, o **Alcance** e as **Conversas iniciadas** (ou visitas e cliques, conforme o objetivo).
+Com eles aparece também o **custo por conversa**.
+
+**Lançar em Gastos** registra o valor em "Marketing e anúncios", já pago, para o anúncio entrar no lucro do mês. Se depois você corrigir quanto o Instagram cobrou, o gasto acompanha.
+
+> 💡 No exemplo: R$ 68,40 de anúncio trouxeram 2 vendas (R$ 149,70), 1 cliente novo e **R$ 46,80** de retorno, com R$ 4,56 por conversa.
+
+<p align="center"><img src="img/celular-campanha.png" width="280" alt="Campanha no celular: passo a passo para turbinar"></p>
+
+### Datas comemorativas e dicas
+
+- **Próximas datas para vender** lista datas como Natal, Dia das Mães e Dia dos Namorados, com o dia para começar a anunciar (3 semanas antes). **Criar** já abre a campanha com nome e datas.
+- **Dicas para vender na sua região** resume o que mais funciona: vídeo do processo, falar da cidade, começar pequeno, responder rápido e marcar as vendas.
+
+---
+
 ## Configurações
 
 ### Nome do negócio, chave Pix e antecedência dos lembretes
@@ -609,6 +695,7 @@ Da próxima vez, a calculadora já abre com esses valores.
 - **Nome do negócio**: aparece no menu, nas mensagens (`{loja}`) e no título das notificações.
 - **Chave Pix**: vai junto nas mensagens de cobrança.
 - **Avisar com quantos dias de antecedência** (de 0 a 30; o padrão é 3): parcelas que vencem dentro desse prazo entram no lembrete diário.
+- **Cidade onde você vende**, **WhatsApp do negócio** e **Instagram**: usados nas [campanhas](#campanhas-no-instagram), no público, nas legendas e nas hashtags.
 
 Toque em **Salvar**.
 
@@ -668,7 +755,7 @@ no rodapé do menu lateral ou no **Menu** do celular. A escolha vale para o apar
 ### Como fazer backup
 
 Em **Configurações → Backup dos dados**, toque em **Baixar backup**. Vem um arquivo `gestao3d-backup-AAAA-MM-DD.json`
-com clientes, produtos, vendas, parcelas, pagamentos, gastos e configurações (sem senhas; valores em centavos).
+com clientes, produtos, vendas, parcelas, pagamentos, gastos, campanhas e configurações (sem senhas; valores em centavos).
 
 - Faça uma vez por mês e guarde no Google Drive ou no computador.
 - O app ainda não importa esse arquivo de volta. Ele é uma cópia de segurança: para restaurar, é preciso ajuda técnica.
@@ -705,6 +792,7 @@ Dentro do app, os avisos aparecem sempre: o número vermelho em **Cobranças** e
 | **Segunda-feira** | Ver **Próximos 7 dias** e mandar lembrete antes de vencer; conferir as **Contas a pagar** da semana | Cobranças |
 | **Durante a semana** | Atualizar a situação dos pedidos: Em produção → Pronto → Entregue | Página da venda |
 | **Sexta-feira** | Rever os **Orçamentos** parados e chamar os clientes; conferir **Vendas → Em aberto** | Vendas |
+| **3 semanas antes de cada data comemorativa** | Criar e turbinar uma campanha; no fim, copiar os números do Instagram e **Lançar em Gastos** | Campanhas |
 | **Fim do mês** | Ver o lucro do mês, os gastos por categoria e os produtos e canais que mais venderam; rever preços e custos na **Calculadora** e no catálogo; **baixar o backup** | Início, Calculadora, Produtos, Configurações |
 
 Dicas que fazem diferença:
@@ -728,6 +816,9 @@ Na página da venda, em **Pagamentos recebidos**, toque na lixeira e lance de no
 
 **Como sei se o meu preço dá lucro?**
 Em **Produtos**, abra o produto e toque em **Calcular custo**. Informe as taxas de onde você vende e confira o **Lucro por peça** (veja [Como chegar no preço de venda](#como-chegar-no-preço-de-venda)).
+
+**Como sei se o anúncio do Instagram valeu a pena?**
+Marque a campanha em cada venda que veio dele e copie os números do Instagram na página da campanha. O **Retorno** mostra o lucro das vendas menos o anúncio (veja [Como saber se o anúncio valeu a pena](#como-saber-se-o-anúncio-valeu-a-pena)).
 
 **Por que o "Vendido" do mês é diferente do "Recebido"?**
 Vendido é a soma dos pedidos feitos no mês. Recebido é o dinheiro que entrou no mês, de vendas de qualquer época.

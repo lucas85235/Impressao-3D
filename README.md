@@ -20,6 +20,7 @@ pode ser publicado de graça na internet para acessar de qualquer lugar.
 | **Dashboard** | Lucro do mês/ano em regime de caixa (pagamentos recebidos − gastos pagos), recebido × gastos (12 meses), previsão de recebimentos, gastos por categoria, produtos mais vendidos, canais de venda |
 | **Cadastros** | Clientes (histórico, quanto devem) e catálogo de produtos (preço, custo, margem, gramas, tempo de impressão) |
 | **Calculadora de custo** | Custo por peça (filamento multicor, energia, desgaste da impressora, falhas, mão de obra e extras), preço sugerido pela margem já com taxas de marketplace/cartão, lucro com o seu preço e salvar no catálogo |
+| **Campanhas no Instagram** | Assistente do “Turbinar publicação” para a sua região (objetivo, cidade + raio, idade, interesses, orçamento), legendas prontas com hashtags da cidade, passo a passo com os valores, quantas peças pagam o anúncio, vendas e clientes novos por campanha, retorno, custo por conversa, gasto lançado em Marketing e datas comemorativas |
 | **Outros** | Login com senha, tema claro/escuro, backup em JSON, PWA (instalável) |
 
 ---
@@ -163,7 +164,8 @@ scripts/                   migrate, demo, vapid, reset de senha
 
 - **Vitrine pública** com fotos dos produtos e botão “pedir pelo WhatsApp”
 - **Orçamento em PDF/link** para o cliente aprovar (vira venda com um clique)
-- **Gerador de posts/legendas** para Instagram a partir do catálogo
+- **Posts orgânicos** (não só anúncios) a partir do catálogo, com calendário de publicações
+- **Integração com a Meta** para criar e acompanhar o anúncio sem sair do app (precisa de conta Business, app na Meta e token)
 - **Estoque de filamento** por cor/material com alerta de reposição
 - **Fila de produção** (kanban dos pedidos)
 - Lembretes também por **e-mail/Telegram**; mensagens automáticas ao cliente (WhatsApp Business)
