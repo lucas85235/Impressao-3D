@@ -30,6 +30,12 @@ export const DEFAULT_CALCULATOR: CalculatorDefaults = {
 export type AppSettings = {
   businessName: string;
   pixKey: string;
+  /** Cidade/região onde você vende (campanhas e legendas). */
+  businessCity: string;
+  /** WhatsApp para os clientes chamarem (vai nas legendas das campanhas). */
+  businessWhatsapp: string;
+  /** @ do Instagram, sem o "@". */
+  instagramHandle: string;
   /** Quantos dias antes do vencimento a cobrança entra nos lembretes. */
   reminderDaysAhead: number;
   templateReminder: string;
@@ -56,6 +62,9 @@ export const DEFAULT_TEMPLATE_OVERDUE = [
 export const DEFAULT_SETTINGS: AppSettings = {
   businessName: "Minha Loja 3D",
   pixKey: "",
+  businessCity: "",
+  businessWhatsapp: "",
+  instagramHandle: "",
   reminderDaysAhead: 3,
   templateReminder: DEFAULT_TEMPLATE_REMINDER,
   templateOverdue: DEFAULT_TEMPLATE_OVERDUE,

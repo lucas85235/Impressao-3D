@@ -5,6 +5,7 @@ import {
   Calculator,
   LayoutDashboard,
   LogOut,
+  Megaphone,
   Menu,
   Package,
   Plus,
@@ -37,6 +38,7 @@ const NAV: NavItem[] = [
   { href: "/gastos", label: "Gastos", icon: Wallet },
   { href: "/produtos", label: "Produtos", icon: Package },
   { href: "/calculadora", label: "Calculadora", icon: Calculator },
+  { href: "/campanhas", label: "Campanhas", icon: Megaphone },
   { href: "/configuracoes", label: "Configurações", icon: Settings },
 ];
 

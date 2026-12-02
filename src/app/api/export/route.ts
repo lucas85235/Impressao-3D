@@ -1,5 +1,6 @@
 import { db } from "@/db";
 import {
+  campaigns,
   customers,
   expenseCategories,
   expenses,
@@ -20,7 +21,7 @@ export async function GET() {
   const user = await getCurrentUser();
   if (!user) return Response.json({ error: "Não autorizado." }, { status: 401 });
 
-  const [c, p, s, si, i, pay, ec, e, st] = await Promise.all([
+  const [c, p, s, si, i, pay, ec, e, cp, st] = await Promise.all([
     db.select().from(customers),
     db.select().from(products),
     db.select().from(sales),
@@ -29,6 +30,7 @@ export async function GET() {
     db.select().from(payments),
     db.select().from(expenseCategories),
     db.select().from(expenses),
+    db.select().from(campaigns),
     db.select().from(settings),
   ]);
 
@@ -47,6 +49,7 @@ export async function GET() {
         payments: pay,
         expenseCategories: ec,
         expenses: e,
+        campaigns: cp,
         settings: st.filter((row) => row.key !== "lastDigestDate"),
       },
     },

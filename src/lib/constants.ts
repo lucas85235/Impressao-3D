@@ -72,6 +72,36 @@ export const DEFAULT_EXPENSE_CATEGORIES = [
   "Outros",
 ];
 
+/** Objetivos do "Turbinar publicação" do Instagram. */
+export const CAMPAIGN_GOALS = ["mensagens", "perfil", "site"] as const;
+export type CampaignGoal = (typeof CAMPAIGN_GOALS)[number];
+
+export const CAMPAIGN_GOAL_LABEL: Record<CampaignGoal, string> = {
+  mensagens: "Mais mensagens",
+  perfil: "Mais visitas ao perfil",
+  site: "Mais visitas ao site",
+};
+
+export const CAMPAIGN_GOAL_HINT: Record<CampaignGoal, string> = {
+  mensagens: "As pessoas chamam no Direct ou no WhatsApp. O melhor para vender na sua região.",
+  perfil: "Mais gente vê seu perfil e suas peças. Bom para ganhar seguidores.",
+  site: "Leva para um link (loja, catálogo ou WhatsApp) que você escolhe.",
+};
+
+/** Nome que aparece nos resultados do Instagram para cada objetivo. */
+export const CAMPAIGN_RESULT_LABEL: Record<CampaignGoal, string> = {
+  mensagens: "Conversas iniciadas",
+  perfil: "Visitas ao perfil",
+  site: "Cliques no link",
+};
+
+/** Um resultado, no singular: "custo por conversa". */
+export const CAMPAIGN_RESULT_UNIT: Record<CampaignGoal, string> = {
+  mensagens: "conversa",
+  perfil: "visita ao perfil",
+  site: "clique",
+};
+
 export const FREQUENCIES = ["mensal", "quinzenal", "semanal"] as const;
 export type Frequency = (typeof FREQUENCIES)[number];
 

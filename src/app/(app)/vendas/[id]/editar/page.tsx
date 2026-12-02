@@ -5,6 +5,7 @@ import { PageHeader } from "@/components/ui/page";
 import { todayISO } from "@/lib/dates";
 import { requireUser } from "@/server/auth";
 import { listCustomerOptions, listProductOptions, listUsedChannels } from "@/server/queries/catalog";
+import { listCampaignOptions } from "@/server/queries/campaigns";
 import { getSaleDetail } from "@/server/queries/sales";
 import { parseId } from "@/server/validation";
 
@@ -17,16 +18,23 @@ export default async function EditSalePage({ params }: { params: Promise<{ id: s
   const sale = saleId ? await getSaleDetail(saleId, today) : null;
   if (!sale) notFound();
 
-  const [customers, catalog, channels] = await Promise.all([
+  const [customers, catalog, channels, campaigns] = await Promise.all([
     listCustomerOptions(),
     listProductOptions(),
     listUsedChannels(),
+    listCampaignOptions(today, sale.campaignId),
   ]);
   // Mantém no seletor produtos inativos que já estão nesta venda.
   const products = [...catalog];
   for (const item of sale.items) {
     if (item.productId && !products.some((p) => p.id === item.productId)) {
-      products.push({ id: item.productId, name: item.description, priceCents: item.unitPriceCents, costCents: item.unitCostCents });
+      products.push({
+        id: item.productId,
+        name: item.description,
+        category: null,
+        priceCents: item.unitPriceCents,
+        costCents: item.unitCostCents,
+      });
     }
   }
 
@@ -37,6 +45,7 @@ export default async function EditSalePage({ params }: { params: Promise<{ id: s
         customers={customers}
         products={products}
         channels={channels}
+        campaigns={campaigns}
         today={today}
         initial={{
           id: sale.id,
@@ -45,6 +54,7 @@ export default async function EditSalePage({ params }: { params: Promise<{ id: s
           date: sale.date,
           status: sale.status,
           channel: sale.channel,
+          campaignId: sale.campaignId,
           deliveryDate: sale.deliveryDate,
           notes: sale.notes,
           discountCents: sale.discountCents,

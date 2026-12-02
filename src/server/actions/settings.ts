@@ -17,6 +17,14 @@ const businessSchema = z.object({
   businessName: z.string().trim().min(1, "Informe o nome do negócio.").max(80),
   pixKey: z.string().trim().max(140),
   reminderDaysAhead: z.number().int().min(0, "Mínimo 0 dias.").max(30, "Máximo 30 dias."),
+  businessCity: z.string().trim().max(80, "Cidade: máximo 80 caracteres.").default(""),
+  businessWhatsapp: z.string().trim().max(30, "WhatsApp: máximo 30 caracteres.").default(""),
+  instagramHandle: z
+    .string()
+    .trim()
+    .max(40, "Instagram: máximo 40 caracteres.")
+    .transform((v) => v.replace(/^@/, "").replace(/^https?:\/\/(www\.)?instagram\.com\//i, "").replace(/\/+$/, ""))
+    .default(""),
 });
 
 export async function saveBusinessSettingsAction(input: z.input<typeof businessSchema>): Promise<ActionResult> {

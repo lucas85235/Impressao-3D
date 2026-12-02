@@ -47,6 +47,7 @@ export type SaleFormInitial = {
   date: string;
   status: SaleStatus;
   channel: string | null;
+  campaignId: number | null;
   deliveryDate: string | null;
   notes: string | null;
   discountCents: number;
@@ -80,16 +81,24 @@ export function SaleForm({
   customers,
   products,
   channels,
+  campaigns,
   today,
   initial,
   defaultCustomerId,
+  defaultCampaignId,
+  defaultProductId,
 }: {
   customers: CustomerOption[];
   products: ProductOption[];
   channels: string[];
+  campaigns: { id: number; name: string }[];
   today: string;
   initial?: SaleFormInitial;
   defaultCustomerId?: number | null;
+  /** Nova venda aberta a partir de uma campanha. */
+  defaultCampaignId?: number | null;
+  /** Produto que já entra como 1º item (o da campanha). */
+  defaultProductId?: number | null;
 }) {
   const router = useRouter();
   const isEdit = Boolean(initial);
@@ -104,14 +113,28 @@ export function SaleForm({
   const [title, setTitle] = useState(initial?.title ?? "");
   const [date, setDate] = useState(initial?.date ?? today);
   const [status, setStatus] = useState<SaleStatus>(initial?.status ?? "em_producao");
-  const [channel, setChannel] = useState(initial?.channel ?? "");
+  const [channel, setChannel] = useState(initial?.channel ?? (defaultCampaignId ? "Instagram" : ""));
+  const [campaignId, setCampaignId] = useState<number | null>(initial ? initial.campaignId : (defaultCampaignId ?? null));
   const [deliveryDate, setDeliveryDate] = useState(initial?.deliveryDate ?? "");
   const [notes, setNotes] = useState(initial?.notes ?? "");
 
   // Itens
-  const [items, setItems] = useState<ItemState[]>(() =>
-    initial?.items.length ? initial.items.map((i, index) => ({ ...i, key: `i${index}` })) : [emptyItem("i0")],
-  );
+  const [items, setItems] = useState<ItemState[]>(() => {
+    if (initial?.items.length) return initial.items.map((i, index) => ({ ...i, key: `i${index}` }));
+    const product = defaultProductId ? products.find((p) => p.id === defaultProductId) : undefined;
+    return product
+      ? [
+          {
+            key: "i0",
+            productId: product.id,
+            description: product.name,
+            quantity: 1,
+            unitPriceCents: product.priceCents,
+            unitCostCents: product.costCents,
+          },
+        ]
+      : [emptyItem("i0")];
+  });
   const [discount, setDiscount] = useState(initial?.discountCents ?? 0);
   const [shipping, setShipping] = useState(initial?.shippingCents ?? 0);
 
@@ -227,6 +250,7 @@ export function SaleForm({
         date,
         status,
         channel: channel.trim() || null,
+        campaignId,
         deliveryDate: deliveryDate || null,
         notes: notes.trim() || null,
         discountCents: discount,
@@ -352,6 +376,30 @@ export function SaleForm({
             <Field label="Entrega prevista (opcional)" htmlFor="delivery">
               <Input id="delivery" type="date" value={deliveryDate} onChange={(e) => setDeliveryDate(e.target.value)} />
             </Field>
+            {campaigns.length > 0 ? (
+              <Field
+                label="Veio de uma campanha?"
+                htmlFor="campaign"
+                hint="Marque para ver quanto cada anúncio trouxe de vendas."
+              >
+                <Select
+                  id="campaign"
+                  value={campaignId ?? ""}
+                  onChange={(e) => {
+                    const next = e.target.value ? Number(e.target.value) : null;
+                    setCampaignId(next);
+                    if (next && !channel.trim()) setChannel("Instagram");
+                  }}
+                >
+                  <option value="">Não / não sei</option>
+                  {campaigns.map((c) => (
+                    <option key={c.id} value={c.id}>
+                      {c.name}
+                    </option>
+                  ))}
+                </Select>
+              </Field>
+            ) : null}
           </CardContent>
         </Card>
 

@@ -1,4 +1,4 @@
-import { CalendarClock, Pencil, Trash } from "lucide-react";
+import { CalendarClock, Megaphone, Pencil, Trash } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -80,6 +80,14 @@ export default async function SaleDetailPage({ params }: { params: Promise<{ id:
               <>
                 <span aria-hidden>·</span>
                 <span>{sale.channel}</span>
+              </>
+            ) : null}
+            {sale.campaign ? (
+              <>
+                <span aria-hidden>·</span>
+                <Link href={`/campanhas/${sale.campaign.id}`} className="inline-flex items-center gap-1 font-medium text-accent-ink hover:underline">
+                  <Megaphone className="size-3.5" aria-hidden /> {sale.campaign.name}
+                </Link>
               </>
             ) : null}
             {sale.deliveryDate ? (

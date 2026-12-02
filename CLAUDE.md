@@ -22,6 +22,8 @@ Pontos já usados aqui: `src/proxy.ts` (não `middleware`), `params`/`searchPara
 - Regras puras em `src/lib/domain/` com testes (`*.test.ts`). Abatimento de pagamentos: `allocation.ts`
   (pagamento direcionado → parcela escolhida; resto → parcela mais antiga; excesso → crédito).
   Calculadora de custo: `print-cost.ts` (padrões do usuário na configuração `calculator`).
+  Campanhas no Instagram: `campaigns.ts` (legendas, datas comemorativas, retorno). O anúncio é pago/ativado no app do
+  Instagram; o app guarda o plano e mede o retorno pelas vendas com `sales.campaignId` (cliente novo = 1ª compra ativa).
 - Campos numéricos no cliente: `MoneyInput` (centavos) e `NumberInput`/`IntegerInput` (podem ficar vazios enquanto se digita).
   Ids de campos em listas dinâmicas não podem vir de contador global (erro de hidratação): use `useId` ou chaves iniciais fixas.
 - Vendas `orcamento` e `cancelado` não contam em faturamento/cobranças (`INACTIVE_SALE_STATUSES`).

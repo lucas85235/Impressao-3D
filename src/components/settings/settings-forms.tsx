@@ -17,7 +17,14 @@ import { saveBusinessSettingsAction, saveTemplatesAction } from "@/server/action
 export function BusinessForm({
   initial,
 }: {
-  initial: { businessName: string; pixKey: string; reminderDaysAhead: number };
+  initial: {
+    businessName: string;
+    pixKey: string;
+    reminderDaysAhead: number;
+    businessCity: string;
+    businessWhatsapp: string;
+    instagramHandle: string;
+  };
 }) {
   const [pending, startTransition] = useTransition();
   const [error, setError] = useState<string | null>(null);
@@ -30,6 +37,9 @@ export function BusinessForm({
             businessName: String(fd.get("businessName") ?? ""),
             pixKey: String(fd.get("pixKey") ?? ""),
             reminderDaysAhead: Number(fd.get("reminderDaysAhead") ?? 3),
+            businessCity: String(fd.get("businessCity") ?? ""),
+            businessWhatsapp: String(fd.get("businessWhatsapp") ?? ""),
+            instagramHandle: String(fd.get("instagramHandle") ?? ""),
           });
           if (!result.ok) setError(result.error);
           else toast.success("Configurações salvas");
@@ -49,6 +59,23 @@ export function BusinessForm({
         hint="Parcelas que vencem dentro desse prazo entram no lembrete diário."
       >
         <Input id="s-days" name="reminderDaysAhead" type="number" min={0} max={30} defaultValue={initial.reminderDaysAhead} />
+      </Field>
+      <Field label="Cidade onde você vende" htmlFor="s-city" hint="Usada nas campanhas: público, legendas e hashtags.">
+        <Input id="s-city" name="businessCity" defaultValue={initial.businessCity} maxLength={80} placeholder="Ex.: Campinas, SP" />
+      </Field>
+      <Field label="WhatsApp do negócio" htmlFor="s-whats" hint="Vai nas legendas para o cliente chamar.">
+        <Input
+          id="s-whats"
+          name="businessWhatsapp"
+          type="tel"
+          inputMode="tel"
+          defaultValue={initial.businessWhatsapp}
+          maxLength={30}
+          placeholder="(19) 99999-8888"
+        />
+      </Field>
+      <Field label="Instagram" htmlFor="s-insta" hint="Seu @, para as legendas.">
+        <Input id="s-insta" name="instagramHandle" defaultValue={initial.instagramHandle} maxLength={40} placeholder="@sualoja3d" />
       </Field>
       <div className="sm:col-span-2">
         <FormError message={error} />

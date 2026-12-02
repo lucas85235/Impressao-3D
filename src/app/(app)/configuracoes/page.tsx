@@ -42,6 +42,9 @@ export default async function SettingsPage() {
               businessName: settings.businessName,
               pixKey: settings.pixKey,
               reminderDaysAhead: settings.reminderDaysAhead,
+              businessCity: settings.businessCity,
+              businessWhatsapp: settings.businessWhatsapp,
+              instagramHandle: settings.instagramHandle,
             }}
           />
         </Section>

@@ -76,7 +76,13 @@ export async function getCustomer(id: number) {
 
 export async function listProductOptions() {
   return db
-    .select({ id: products.id, name: products.name, priceCents: products.priceCents, costCents: products.costCents })
+    .select({
+      id: products.id,
+      name: products.name,
+      category: products.category,
+      priceCents: products.priceCents,
+      costCents: products.costCents,
+    })
     .from(products)
     .where(eq(products.active, true))
     .orderBy(asc(sql`lower(${products.name})`));

@@ -1,6 +1,6 @@
 import { index, integer, sqliteTable, text } from "drizzle-orm/sqlite-core";
 // Import relativo (não "@/"): o drizzle-kit carrega este arquivo fora do Next.
-import { PAYMENT_METHODS, SALE_STATUSES } from "../lib/constants";
+import { CAMPAIGN_GOALS, PAYMENT_METHODS, SALE_STATUSES } from "../lib/constants";
 
 /*
  * Convenções:
@@ -112,6 +112,8 @@ export const sales = sqliteTable(
     costCents: integer("cost_cents").notNull().default(0),
     deliveryDate: text("delivery_date"),
     notes: text("notes"),
+    /** Campanha de divulgação que trouxe a venda (para medir o retorno do anúncio). */
+    campaignId: integer("campaign_id").references(() => campaigns.id, { onDelete: "set null" }),
     createdAt: createdAt(),
     updatedAt: updatedAt(),
   },
@@ -119,6 +121,7 @@ export const sales = sqliteTable(
     index("sales_date_idx").on(t.date),
     index("sales_customer_idx").on(t.customerId),
     index("sales_status_idx").on(t.status),
+    index("sales_campaign_idx").on(t.campaignId),
   ],
 );
 
@@ -210,6 +213,39 @@ export const expenses = sqliteTable(
   (t) => [index("expenses_date_idx").on(t.date), index("expenses_group_idx").on(t.groupId)],
 );
 
+// ─── Divulgação (campanhas de impulsionamento no Instagram) ────────────────
+
+export const campaigns = sqliteTable(
+  "campaigns",
+  {
+    id: integer("id").primaryKey({ autoIncrement: true }),
+    name: text("name").notNull(),
+    productId: integer("product_id").references(() => products.id, { onDelete: "set null" }),
+    goal: text("goal", { enum: CAMPAIGN_GOALS }).notNull().default("mensagens"),
+    city: text("city"),
+    radiusKm: integer("radius_km").notNull().default(15),
+    ageMin: integer("age_min").notNull().default(18),
+    ageMax: integer("age_max").notNull().default(65),
+    /** Interesses do público, separados por vírgula. */
+    interests: text("interests"),
+    dailyBudgetCents: integer("daily_budget_cents").notNull().default(0),
+    startDate: text("start_date").notNull(),
+    endDate: text("end_date").notNull(),
+    /** Quanto o Instagram cobrou de fato. null = ainda não informado (usa o previsto). */
+    spentCents: integer("spent_cents"),
+    /** Números copiados do Instagram: alcance e resultados (mensagens, visitas ou cliques). */
+    reach: integer("reach"),
+    results: integer("results"),
+    caption: text("caption"),
+    notes: text("notes"),
+    /** Gasto lançado em "Gastos" para o anúncio. */
+    expenseId: integer("expense_id").references(() => expenses.id, { onDelete: "set null" }),
+    createdAt: createdAt(),
+    updatedAt: updatedAt(),
+  },
+  (t) => [index("campaigns_start_idx").on(t.startDate)],
+);
+
 // ─── Notificações push ─────────────────────────────────────────────────────
 
 export const pushSubscriptions = sqliteTable("push_subscriptions", {
@@ -233,4 +269,5 @@ export type Installment = typeof installments.$inferSelect;
 export type Payment = typeof payments.$inferSelect;
 export type Expense = typeof expenses.$inferSelect;
 export type ExpenseCategory = typeof expenseCategories.$inferSelect;
+export type Campaign = typeof campaigns.$inferSelect;
 export type User = typeof users.$inferSelect;

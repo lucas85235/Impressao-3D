@@ -1,7 +1,7 @@
 import "server-only";
 import { and, asc, desc, eq, like, notInArray, or, sql, type SQL } from "drizzle-orm";
 import { db } from "@/db";
-import { customers, payments, saleItems, sales } from "@/db/schema";
+import { campaigns, customers, payments, saleItems, sales } from "@/db/schema";
 import { INACTIVE_SALE_STATUSES } from "@/lib/constants";
 import { computePaymentStates } from "./receivables";
 
@@ -78,9 +78,11 @@ export async function getSaleDetail(id: number, today: string) {
         phone: customers.phone,
         instagram: customers.instagram,
       },
+      campaign: { id: campaigns.id, name: campaigns.name },
     })
     .from(sales)
     .leftJoin(customers, eq(customers.id, sales.customerId))
+    .leftJoin(campaigns, eq(campaigns.id, sales.campaignId))
     .where(eq(sales.id, id))
     .limit(1);
   if (!sale) return null;
@@ -95,6 +97,7 @@ export async function getSaleDetail(id: number, today: string) {
   return {
     ...sale.sale,
     customer: sale.customer?.id ? sale.customer : null,
+    campaign: sale.campaign?.id ? sale.campaign : null,
     items,
     payments: paymentRows,
     installments: state.installments,

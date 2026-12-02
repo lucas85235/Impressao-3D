@@ -5,7 +5,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { db } from "@/db";
-import { customers, installments, payments, saleItems, sales } from "@/db/schema";
+import { campaigns, customers, installments, payments, saleItems, sales } from "@/db/schema";
 import { PAYMENT_METHODS, SALE_STATUSES, type SaleStatus } from "@/lib/constants";
 import { relinkTargetedPayments, sortSchedule, validateSchedule } from "@/lib/domain/schedule";
 import { formatBRL } from "@/lib/money";
@@ -34,6 +34,8 @@ const saleSchema = z.object({
   date: isoDate,
   status: z.enum(SALE_STATUSES),
   channel: optionalText(60),
+  /** Campanha de divulgação que trouxe a venda. */
+  campaignId: id.nullish(),
   deliveryDate: isoDate.nullish(),
   notes: optionalText(2000),
   discountCents: cents,
@@ -102,12 +104,17 @@ export async function saveSaleAction(input: SaleInput): Promise<ActionResult<{ i
     const [existing] = await db.select({ id: sales.id }).from(sales).where(eq(sales.id, data.id));
     if (!existing) return fail("Venda não encontrada.");
   }
+  if (data.campaignId) {
+    const [c] = await db.select({ id: campaigns.id }).from(campaigns).where(eq(campaigns.id, data.campaignId));
+    if (!c) return fail("Campanha não encontrada.");
+  }
 
   const values = {
     title: data.title || autoTitle(data.items),
     date: data.date,
     status: confirmedQuote ? ("em_producao" as const) : data.status,
     channel: data.channel,
+    campaignId: data.campaignId ?? null,
     deliveryDate: data.deliveryDate ?? null,
     notes: data.notes,
     subtotalCents: subtotal,
